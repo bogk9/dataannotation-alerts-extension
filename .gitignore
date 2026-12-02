@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.DS_Store
+.turbo/
+dist/
+build/
+coverage/
+*.log
+*.tsbuildinfo
+/src/popup/qr.png

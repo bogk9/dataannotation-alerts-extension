@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DataAlerts test dashboard</title>
+    <style>
+      body { max-width: 42rem; margin: 10vh auto; padding: 0 1.25rem; background: #faf9f5; color: #141413; font: 1rem/1.6 system-ui, sans-serif; }
+      h1 { font: 500 2.5rem/1.15 Georgia, serif; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { padding: .6rem .8rem; border-bottom: 1px solid #d1cec3; text-align: left; }
+      th { background: #f3f1ea; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Available projects</h1>
+      <p>These two sample projects are for testing project alerts.</p>
+      <div id="workers/WorkerProjectsTable-hybrid-root" data-props='{"dashboardMerchTargeting":{"projects":[
+        {"id":"qa-hourly","name":"Orchard QA sample","pay":"$31.47/hr","payPerHourInCents":3147},
+        {"id":"qa-fixed","name":"Harbor QA sample","pay":"$0.43/task","payPerResponseInCents":43}
+      ]}}'>
+        <table>
+          <thead><tr><th scope="col">Name</th><th scope="col">Pay</th></tr></thead>
+          <tbody>
+            <tr><td>Orchard QA sample</td><td>$31.47/hr</td></tr>
+            <tr><td>Harbor QA sample</td><td>$0.43/task</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

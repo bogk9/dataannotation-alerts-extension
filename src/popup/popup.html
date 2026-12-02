@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DataAlerts</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <header class="brand">
+      <img src="/icons/icon128.png" alt="" width="52" height="52" />
+      <div>
+        <h1>DataAlerts</h1>
+        <p>Alerts for dataannotation.tech</p>
+      </div>
+    </header>
+    <main>
+      <section id="loading" role="status">
+        <span class="sr-only">Checking your device connection…</span>
+        <div class="placeholder" aria-hidden="true">
+          <div class="ghost-card"><i></i><i></i></div>
+          <div class="ghost-row"></div>
+          <div class="ghost-row"></div>
+        </div>
+      </section>
+      <section id="unavailable" hidden>
+        <h2>Let’s try that again.</h2>
+        <p>We couldn’t check your connection. Your settings are saved.</p>
+        <button id="retry" type="button">Try again</button>
+      </section>
+      <p id="connection-note" class="notice" role="status" hidden>
+        Connection interrupted. Checking again shortly…
+      </p>
+      <section id="onboarding" hidden>
+        <div id="scan-intro">
+          <h2>Connect your phone</h2>
+          <p>Open your phone’s camera, point it at the code and tap the link.</p>
+        </div>
+        <div id="setup-progress" hidden>
+          <p class="scan-confirmed"><span aria-hidden="true">✓</span> Setup link opened</p>
+          <h2>Almost there!</h2>
+          <ol class="setup-steps">
+            <li id="install-step">In Safari, tap <strong>•••</strong>, then <strong>Share</strong> (or tap the Share icon directly). Choose <strong>Add to Home Screen</strong> and tap <strong>Add</strong>.</li>
+            <li id="launch-step">Open <strong>DataAlerts</strong> from your Home Screen.</li>
+            <li>On your device, tap <strong>Enable alerts</strong>, then <strong>Allow</strong>.</li>
+          </ol>
+          <button id="toggle-qr" type="button" aria-expanded="false" aria-controls="qr">Show QR code again</button>
+        </div>
+        <canvas
+          id="qr"
+          width="204"
+          height="204"
+          aria-label="Scan to connect your phone"
+        ></canvas>
+      </section>
+      <section id="connected" hidden>
+        <div class="status-card">
+          <div class="status-meta">
+            <span id="status-badge"></span>
+          </div>
+          <h2 id="status-title" hidden>Project alerts are paused.</h2>
+          <label class="row master"
+            ><span>Project notifications</span
+            ><input role="switch" id="notificationsEnabled" type="checkbox"
+          /></label>
+        </div>
+        <p id="dashboard-warning" class="notice" hidden>
+          <svg
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <circle cx="10" cy="10" r="8" />
+            <path d="M10 9v5" />
+            <circle cx="10" cy="6.3" r=".9" fill="currentColor" stroke="none" />
+          </svg>
+          <span id="open-dashboard-instruction"
+            >Keep your browser open with the
+            <a
+              href="https://app.dataannotation.tech/workers/projects"
+              target="_blank"
+              rel="noopener"
+              >DataAnnotation dashboard</a
+            >
+            in a tab so DataAlert can monitor projects.</span
+          >
+          <span id="reopen-dashboard-instruction" hidden>Chrome unloaded your dashboard. Switch to its tab to resume project checks.</span>
+        </p>
+        <p id="dashboard-refresh-note" class="dashboard-refresh-note" hidden>
+          Your DataAnnotation dashboard refreshes automatically about once a minute
+          to check for new projects.
+        </p>
+        <button id="test-notification-btn" class="test-action" type="button">
+          Send a test alert
+        </button>
+        <p id="feedback" role="status"></p>
+        <h2 class="settings-heading">Alert preferences</h2>
+        <div class="setting">
+          <label class="row"
+            ><span>Play a sound on this computer</span
+            ><input role="switch" id="beepEnabled" type="checkbox"
+          /></label>
+          <div class="controls" id="sound-controls">
+            <div class="sound-select">
+              <select id="beepSound" aria-label="Alert sound">
+                <option value="chime">Chime</option>
+                <option value="light">Light</option>
+                <option value="reverb">Reverb</option>
+                <option value="surprise">Surprise</option>
+              </select>
+            </div>
+            <button id="try-sound" type="button">Preview</button>
+          </div>
+        </div>
+        <div class="setting">
+          <label class="row" for="minHourlyRewardUsd"
+            >Minimum hourly pay
+            <output id="rate" for="minHourlyRewardUsd"></output
+          ></label>
+          <input
+            type="range"
+            id="minHourlyRewardUsd"
+            min="0"
+            max="50"
+            step="1"
+          />
+        </div>
+        <div class="setting">
+          <label class="row"
+            ><span>Include pay-per-task projects</span
+            ><input
+              role="switch"
+              id="rejectPayPerResponse"
+              type="checkbox"
+              checked
+          /></label>
+        </div>
+        <div class="setting">
+          <label class="row"
+            ><span>Include paid qualifications</span
+            ><input role="switch" id="includeQualifications" type="checkbox"
+          /></label>
+        </div>
+        <div class="setting">
+          <label for="reappearMinGoneMs">Notify when a project returns</label>
+          <p id="cooldown-hint">Only if it’s been gone for at least:</p>
+          <select id="reappearMinGoneMs" aria-describedby="cooldown-hint">
+            <option value="900000">15 minutes</option>
+            <option value="3600000">1 hour</option>
+            <option value="28800000">8 hours</option>
+            <option value="86400000">1 day</option>
+            <option value="259200000">3 days</option>
+            <option value="604800000">7 days</option>
+          </select>
+        </div>
+        <div class="setting">
+          <label class="row"
+            ><span>Filter by keyword</span
+            ><input
+              role="switch"
+              id="advancedKeywordFilterEnabled"
+              type="checkbox"
+          /></label>
+          <div id="keyword-controls">
+            <p>
+              Only alert when a project title contains one of your keywords.
+            </p>
+            <form id="keyword-form" class="controls">
+              <input
+                id="keyword-input"
+                placeholder="e.g. coding"
+                aria-label="New keyword"
+                maxlength="80"
+              /><button>Add</button>
+            </form>
+            <div id="keyword-chips"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p class="support-id" hidden>Support ID <code></code></p>
+      Independent of DataAnnotation.
+      <a
+        href="https://api.da-alerts.com/tos.html"
+        target="_blank"
+        rel="noopener"
+        >Terms of service</a
+      >
+    </footer>
+    <button class="help-trigger" id="open-help" type="button" aria-haspopup="dialog" aria-controls="contact-help">
+      <span class="help-symbol" aria-hidden="true">?</span>Need help?
+    </button>
+    <dialog id="contact-help" aria-labelledby="contact-title">
+      <div class="help-panel">
+        <header class="help-header">
+          <h2 id="contact-title">How can we help?</h2>
+          <button id="close-help" type="button" aria-label="Close help" autofocus>×</button>
+        </header>
+        <div class="help-options">
+          <a href="mailto:hi@da-alerts.com" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+            <span><small>Email us</small><strong>hi@da-alerts.com</strong></span>
+          </a>
+          <a href="https://www.reddit.com/message/compose/?to=pikaczunio" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-6 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M7.5 9h9M7.5 12.5h5"/></svg>
+            <span><small>Message us on Reddit</small><strong>u/pikaczunio</strong></span>
+          </a>
+        </div>
+        <p class="help-response">We usually respond within 8 hours.</p>
+        <p class="support-id" hidden>Support ID <code></code></p>
+      </div>
+    </dialog>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>

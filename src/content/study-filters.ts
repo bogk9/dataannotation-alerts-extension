@@ -14,5 +14,5 @@ export function matchesProjectFilters(project: ProjectInfo, settings: ProjectFil
   if (settings.rejectPayPerResponse && project.isPayPerResponse) return false;
   if (!settings.includeQualifications && project.isQualification) return false;
   const words = settings.advancedKeywordFilterKeywords.map(w => w.trim().toLowerCase()).filter(Boolean);
-  return !settings.advancedKeywordFilterEnabled || !words.length || words.some(w => project.title.toLowerCase().includes(w));
+  return !settings.advancedKeywordFilterEnabled || !words.length || words.every(w => project.title.toLowerCase().includes(w));
 }
